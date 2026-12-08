@@ -1,0 +1,16 @@
+{
+  "name": "prompt-store",
+  "version": "0.1.0",
+  "description": "/prompt-store: a picker of saved prompts (user and project) to insert into the prompt box, add, edit, rename and delete",
+  "author": { "name": "sidhantunnithan" },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "editor": {
+      "type": "string",
+      "title": "Editor",
+      "description": "The editor a (add) and e (edit) open the prompt's .md file in, inside a tmux popup.",
+      "options": ["vi", "vim", "nvim", "nano"],
+      "default": "vi"
+    }
+  }
+}

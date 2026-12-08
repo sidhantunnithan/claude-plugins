@@ -19,6 +19,11 @@
       "name": "slashdocs-extras",
       "source": "./slashdocs-extras",
       "description": "Additions to the stock slashdocs skill: diagrams over text, review-round format and attaching large files"
+    },
+    {
+      "name": "prompt-store",
+      "source": "./prompt-store",
+      "description": "/prompt-store: a picker of saved prompts (user and project) to insert into the prompt box, add, edit, rename and delete"
     }
   ]
 }
