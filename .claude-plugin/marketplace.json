@@ -24,6 +24,11 @@
       "name": "prompt-store",
       "source": "./prompt-store",
       "description": "/prompt-store: a picker of saved prompts (user and project) to insert into the prompt box, add, edit, rename and delete"
+    },
+    {
+      "name": "cli-logging-style",
+      "source": "./cli-logging-style",
+      "description": "Skill: house style for human-friendly CLI logging - numbered step spinners that resolve to ✓ lines, colored status glyphs, progress bars, summary panels, logs on stderr"
     }
   ]
 }

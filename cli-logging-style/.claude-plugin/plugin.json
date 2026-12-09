@@ -1,0 +1,6 @@
+{
+  "name": "cli-logging-style",
+  "version": "0.1.0",
+  "description": "Skill: house style for human-friendly CLI logging - numbered step spinners, colored status glyphs, progress bars, summary panels, logs on stderr",
+  "author": { "name": "sidhantunnithan" }
+}
