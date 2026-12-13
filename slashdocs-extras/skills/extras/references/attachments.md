@@ -12,6 +12,9 @@ sh <skill dir>/scripts/attach.sh capture.pcap 30      # same, but expires in 30 
 
 - Link the printed URL in the doc with the file name and size in the link text,
   e.g. `<a href="URL">report-logs.tar.gz (180 MB)</a>`.
+- The printed URL (`<server>/d/<id>/<name>`) is a page that redirects in a
+  browser only; `curl` gets HTML. For a raw download (curl, scripts, checking a
+  hash), use `<server>/downloadFile?id=<id>`.
 - Files are kept until deleted unless you pass an expiry in days. Links are
   unguessable but work for anyone who can reach the server and has them.
 - The key can only upload: it cannot list, download or delete files. Never
