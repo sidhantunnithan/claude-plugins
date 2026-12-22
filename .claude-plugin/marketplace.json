@@ -28,7 +28,7 @@
     {
       "name": "cli-logging-style",
       "source": "./cli-logging-style",
-      "description": "Skill: house style for human-friendly CLI logging - numbered step spinners that resolve to ✓ lines, colored status glyphs, progress bars, summary panels, logs on stderr"
+      "description": "Skill: house style for human-friendly CLI logging, with ready-made bash and Python code - numbered steps whose spinner resolves in place, colored status glyphs, progress bars, summary panels, logs on stderr"
     }
   ]
 }

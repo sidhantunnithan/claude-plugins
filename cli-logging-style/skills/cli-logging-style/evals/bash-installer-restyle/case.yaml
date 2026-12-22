@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bash-installer-restyle
+expected_outcome: |
+  setup.sh does the same work as before, with step logging in the house style that also works under curl | bash and on failure.
+context:
+  scaffold_script: place-files.sh

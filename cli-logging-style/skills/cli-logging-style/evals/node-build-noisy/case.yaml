@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: node-build-noisy
+expected_outcome: |
+  build.js shows its stages in the house style without new dependencies and keeps the same build result.
+context:
+  scaffold_script: place-files.sh

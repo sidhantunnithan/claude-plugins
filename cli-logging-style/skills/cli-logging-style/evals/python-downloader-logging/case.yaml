@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: python-downloader-logging
+expected_outcome: |
+  fetch.py shows steps and progress on stderr, prints only the destination on stdout, and fails clearly on bad downloads.
+context:
+  scaffold_script: place-files.sh
