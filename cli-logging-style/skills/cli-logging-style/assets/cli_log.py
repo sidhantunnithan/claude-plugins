@@ -22,6 +22,7 @@ Text is passed as ``rich.text.Text``, never as markup, and every string goes
 through ``clean``, so outside values can't restyle the terminal.
 """
 
+import json
 import os
 import re
 import sys
@@ -413,8 +414,22 @@ class CliLog:
         panel("green", head, *lines)
 
 
-def run(main: Callable[[], None]) -> None:
-    """Run `main` and exit with 0, 1 on failure or 130 on Ctrl-C."""
+def run(main: Callable[[], None], as_json: bool = False) -> None:
+    """Run `main` and exit with 0, 1 on failure or 130 on Ctrl-C.
+
+    Parameters
+    ----------
+    main : Callable[[], None]
+        The tool. It prints its own result to stdout.
+    as_json : bool, optional
+        Print ``{"error": "..."}`` to stdout on failure. Pass the tool's
+        ``--json`` flag.
+    """
+
+    def report(message: str) -> None:
+        if as_json:
+            print(json.dumps({"error": message}))
+
     try:
         main()
     except KeyboardInterrupt as error:
@@ -422,14 +437,17 @@ def run(main: Callable[[], None]) -> None:
             event(WARN, "yellow", "interrupted")
         if ANIMATE:
             console.show_cursor(True)
+        report("interrupted")
         sys.exit(130)
     except CliError as error:
         lines: list[Part] = [str(error)]
         if error.hint:
             lines.append(_join(f"fix {DOT} ", Text(clean(error.hint), style="not dim")))
         panel("red", Text("failed", style="bold red"), *lines)
+        report(str(error))
         sys.exit(1)
-    except Exception:
+    except Exception as error:
         console.print()
         console.print_exception()
+        report(f"{type(error).__name__}: {error}")
         sys.exit(1)

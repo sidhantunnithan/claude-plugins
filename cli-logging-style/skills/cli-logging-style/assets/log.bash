@@ -9,13 +9,16 @@
 #
 # `--dry-run` works as is, if everything that changes something is in a step.
 # `--yes` answers every `confirm`.
+# `--json` sets JSON, and a failure prints {"error": "..."} on stdout. Print the
+# result yourself: if [[ -n "$JSON" ]]; then echo "{\"path\": $(json_str "$p")}"; fi
 # `quiet cmd` hides a command's output and shows its tail if it fails.
-STEP_I=0 STEP="" STEP_T=0 STEP_OPEN="" DRY_RUN="${DRY_RUN:-}" ASSUME_YES="${ASSUME_YES:-}" SPIN_PID="" DL_PID=""
+STEP_I=0 STEP="" STEP_T=0 STEP_OPEN="" DRY_RUN="${DRY_RUN:-}" ASSUME_YES="${ASSUME_YES:-}" JSON="${JSON:-}" SPIN_PID="" DL_PID=""
 ERR_AT="" QUIET_AT="" QUIET_FROM=1 FAIL_MSG="" FAIL_HINT=""
 LOG="$(mktemp)"
 for arg in "$@"; do
   if [[ "$arg" == "--dry-run" ]]; then DRY_RUN=1; fi
   if [[ "$arg" == "--yes" ]]; then ASSUME_YES=1; fi
+  if [[ "$arg" == "--json" ]]; then JSON=1; fi
 done
 
 # Color and animation are separate: NO_COLOR turns off color only. NO_ANIMATION
@@ -53,6 +56,7 @@ esac
 clean() {
   printf '%s' "$*" | LC_ALL=C sed $'s/\033\\[[0-9;?]*[A-Za-z]//g' | LC_ALL=C tr -d '\000-\037\177'
 }
+json_str() { printf '"%s"' "$(clean "$*" | sed 's/\\/\\\\/g; s/"/\\"/g')"; }
 hl() { printf '%s' "${RESET}${CYAN}$(clean "$*")${RESET}${DIM}"; }
 fn() { printf '%s' "${RESET}${BOLD}$(clean "$*" | sed "s|^$HOME/|~/|")${RESET}${DIM}"; }
 path() { # <path>: name and size, or just the name in a dry run that never made it
@@ -245,6 +249,7 @@ on_exit() {
   spin_stop
   if ((status == 130 || status == 143)); then
     if [[ -n "$STEP" ]]; then ok_warn "interrupted"; else warn "interrupted"; fi
+    if [[ -n "$JSON" ]]; then echo '{"error": "interrupted"}'; fi
   elif ((status != 0)); then
     if [[ -n "$STEP" ]]; then resolve "$RED" "$G_FAIL" "" "failed"; fi
     if [[ -n "$FAIL_MSG" ]]; then
@@ -263,6 +268,7 @@ on_exit() {
       lines+=("${DIM}full log ${DOT}${RESET} ${BOLD}${LOG}")
     fi
     panel "$RED" "failed" "${lines[@]}"
+    if [[ -n "$JSON" ]]; then echo "{\"error\": $(json_str "${FAIL_MSG:-$ERR_AT, exit $status}")}"; fi
     if [[ -n "$FAIL_MSG" ]]; then rm -f "$LOG"; fi
     exit 1
   fi
