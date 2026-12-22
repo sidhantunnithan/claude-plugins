@@ -16,19 +16,14 @@
       "description": "Names the tmux window after the conversation: on /rename, and when a named session starts or resumes"
     },
     {
-      "name": "slashdocs-extras",
-      "source": "./slashdocs-extras",
-      "description": "Additions to the stock slashdocs skill: diagrams over text, review-round format and attaching large files"
-    },
-    {
       "name": "prompt-store",
       "source": "./prompt-store",
       "description": "/prompt-store: a picker of saved prompts (user and project) to insert into the prompt box, add, edit, rename and delete"
     },
     {
-      "name": "cli-logging-style",
-      "source": "./cli-logging-style",
-      "description": "Skill: house style for human-friendly CLI logging, with ready-made bash and Python code - numbered steps whose spinner resolves in place, colored status glyphs, progress bars, summary panels, logs on stderr"
+      "name": "jindan",
+      "source": "./jindan",
+      "description": "Skills: cli-logging-style (house style for human-friendly CLI logging, with ready-made bash and Python code) and slashdocs-extras (additions to the stock slashdocs skill)"
     }
   ]
 }

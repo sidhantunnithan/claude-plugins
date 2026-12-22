@@ -1,0 +1,6 @@
+{
+  "name": "jindan",
+  "version": "1.0.0",
+  "description": "Skills: cli-logging-style (house style for human-friendly CLI logging, with ready-made bash and Python code) and slashdocs-extras (additions to the stock slashdocs skill)",
+  "author": { "name": "sidhantunnithan" }
+}
