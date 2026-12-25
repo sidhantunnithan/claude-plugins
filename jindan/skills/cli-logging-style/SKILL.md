@@ -1,5 +1,6 @@
 ---
 name: cli-logging-style
+disable-model-invocation: true
 description: House style for human-friendly CLI/script logging - numbered steps whose spinner resolves in place to a ✓ line, dim details, colored status glyphs, progress bars, saved/failed panels, hidden command output, logs on stderr. Includes ready-made, tested logging code for bash and Python. Use whenever writing or restyling a script, CLI tool, downloader, pipeline or installer that prints progress or status, in any language (bash, Python, Go, Rust, Node), even if the user just says "add nice logging", "make the output prettier" or "this script is too noisy".
 ---
 
