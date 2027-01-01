@@ -33,7 +33,6 @@ Installed together with `/plugin install jindan@jindan`.
 | Skill | What it does |
 | --- | --- |
 | [`cli-logging-style`](./jindan/skills/cli-logging-style) | `/jindan:cli-logging-style`, for scripts and CLIs that print progress: numbered steps whose spinner resolves in place to a `✓` line, dim ` · ` details, colored status glyphs (`✓` `–` `○` `↓` `⌕` `⟳` `⚠` `✗`, with an ASCII fallback), progress bars, summary and failure panels, hidden command output, logs on stderr so stdout stays machine-readable. Ships tested code to copy: `log.bash` (bash 3.2+) and `cli_log.py` (Python `rich`); other languages port the same look. Manual: load it with `/jindan:cli-logging-style`; no settings. |
-| [`slashdocs-extras`](./jindan/skills/slashdocs-extras) | Additions to the stock `slashdocs` skill, kept out of the CLI-managed `SKILL.md` so `slashdocs skills update` cannot wipe them. Manual: load it with `/jindan:slashdocs-extras`. Prefers diagrams over walls of text in docs. References: `review-format.md` (handling a review round: in-page answer blocks, OPEN items, contents sidebar) and `attachments.md` (linking large files; the upload script `scripts/attach.sh` ships in the skill folder, the key stays in `~/.config/slashdocs/files.env`). |
 
 ## Adding a mod
 
